@@ -38,17 +38,12 @@ def paraphrases(question: str, n: int = 6) -> list[str]:
         },
         {"role": "user", "content": question},
     ]
-    try:
-        resp = _client.chat.completions.create(
-            model=settings.groq_model,
-            messages=messages,
-            response_format={"type": "json_object"},
-            temperature=0.7,
-        )
-    except Exception:
-        resp = _client.chat.completions.create(
-            model=settings.groq_model, messages=messages, temperature=0.7
-        )
+    resp = _client.chat.completions.create(
+        model=settings.groq_model,
+        messages=messages,
+        response_format={"type": "json_object"},
+        temperature=0.7,
+    )
     seen, out = {question.lower()}, []
     for q in _parse(resp.choices[0].message.content or ""):
         if q.lower() not in seen:
