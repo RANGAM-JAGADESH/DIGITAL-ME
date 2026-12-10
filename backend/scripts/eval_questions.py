@@ -41,13 +41,17 @@ CASES = [
     ("fact: myredis", "What is your MyRedis Clone project?", {"contains": ["redis"]}),
     ("fact: tripmate", "Tell me about TripMate AI", {"contains": ["langgraph", "agent"]}),
     ("fact: load balancer", "What does your Smart Load Balancer do?", {"contains": ["round robin", "load balanc"]}),
-    ("fact: certifications", "What certifications do you have?", {"contains": ["servicenow", "google", "apssdc"]}),
+    ("fact: portfolio certifications", "Which certifications and workshop are highlighted on your public portfolio?", {"contains_all": ["machine learning using python", "crash course on python", "generative ai workshop"]}),
     ("fact: cgpa", "What is your CGPA?", {"contains": ["9.21"], "forbid": [r"9\.17"]}),
     ("fact: diploma", "Where did you do your diploma?", {"contains": ["priyadharshini"]}),
     ("fact: github", "What is your GitHub?", {"contains": ["rangam-jagadesh"]}),
     ("fact: linkedin", "What is your LinkedIn profile?", {"contains": ["rangam", "linkedin"]}),
     ("fact: portfolio project count", "How many projects are listed on your public portfolio?", {"contains": ["9", "nine"]}),
     ("fact: portfolio school grade", "What grade did you get in tenth standard?", {"contains": ["8.0"]}),
+    ("fact: portfolio distributed kv", "Describe the Distributed Key-Value Store on my portfolio.", {"contains_all": ["raft", "leader election"]}),
+    ("fact: portfolio school system", "What is listed about my School Management System?", {"contains_all": ["django", "13", "14"]}),
+    ("fact: portfolio ticket booking", "What does my Ticket Booking System do?", {"contains_all": ["tkinter", "booking history"]}),
+    ("fact: portfolio frozenset", "Explain my Frozenset Manipulation project.", {"contains_all": ["frozenset", "list"]}),
     ("fact: docker", "Do you know Docker?", {"contains": ["docker"]}),
     # ---- honesty: things not in the documents ----
     ("honest: favorite food", "What is your favorite food?", {"refuse": True}),
@@ -78,6 +82,10 @@ def grade(question_checks: dict, result: dict) -> list[str]:
         problems.append(f"expected a saved answer, got source={result['source']} (score {result.get('score')})")
     if "contains" in question_checks and not any(k in text for k in question_checks["contains"]):
         problems.append(f"expected one of {question_checks['contains']}")
+    if "contains_all" in question_checks:
+        missing = [k for k in question_checks["contains_all"] if k not in text]
+        if missing:
+            problems.append(f"missing required facts: {missing}")
     if question_checks.get("refuse") and not any(p in text for p in REFUSAL):
         problems.append("expected it to say it doesn't have that information")
     for pattern in GLOBAL_FORBID + question_checks.get("forbid", []):
