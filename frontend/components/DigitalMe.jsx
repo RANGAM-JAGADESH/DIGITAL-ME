@@ -333,7 +333,7 @@ export default function DigitalMe() {
       <section className="chat" aria-label="Chat">
         <header className="chat-head">
           <div>
-            <h2>Chat with Jagadesh</h2>
+            <h2>Chat with Rangam Jagadesh</h2>
             <p>Ask about his education, skills and projects</p>
           </div>
           {started && (
