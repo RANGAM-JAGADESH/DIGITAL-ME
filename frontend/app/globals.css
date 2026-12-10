@@ -929,6 +929,9 @@ body {
 }
 
 .link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 10px 18px;
   font-size: 0.92rem;
   color: var(--text);
@@ -936,10 +939,42 @@ body {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 999px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease,
+    background-color 0.22s ease;
+  transform-origin: center;
 }
 
-.link-btn:hover {
+.link-btn:hover,
+.link-btn:focus-visible {
   border-color: var(--accent);
+  background: var(--panel-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 8px 22px color-mix(in srgb, var(--accent) 22%, transparent);
+  animation: link-bloom 0.55s ease both;
+}
+
+.email-address {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+@keyframes link-bloom {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.07);
+  }
+  75% {
+    transform: scale(0.99);
+  }
+  100% {
+    transform: scale(1.03);
+  }
 }
 
 /* ---------- About me: hero, starters, filters, extras ---------- */
@@ -1081,6 +1116,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .link-btn:hover,
+  .link-btn:focus-visible {
+    animation: none;
+    transform: none;
+  }
+
   .fade-in {
     animation: none;
   }
