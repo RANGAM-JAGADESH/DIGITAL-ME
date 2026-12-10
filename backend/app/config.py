@@ -28,3 +28,6 @@ class Settings(BaseSettings):
     daily_llm_limit: int = 800  # AI answers per rolling 24 hours, across all visitors
 
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env")
+
+# Create the shared settings instance imported by the API and database modules.
+settings = Settings()
