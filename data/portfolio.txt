@@ -1,0 +1,173 @@
+# PRIMARY SOURCE: PUBLIC PORTFOLIO
+
+Source URL: https://jagadesh-portfolio-seven.vercel.app/
+Source type: Public portfolio website
+Source priority: This file is the primary source for public-facing identity, education, skills, portfolio milestones, project list, project descriptions, technologies, links, and project availability. Supporting resume and FAQ files may add details that the portfolio does not show. If sources differ, prefer this file when answering what is publicly listed on the portfolio. Clearly distinguish broader training records from the milestones highlighted on the portfolio.
+
+## Personal profile
+Full name: Rangam Jagadesh
+Professional title shown: Software Engineer & GenAI learner
+Email shown: jashu9392@gmail.com
+GitHub: https://github.com/RANGAM-JAGADESH
+LinkedIn: https://www.linkedin.com/in/rangam-jagadesh-b88b42358
+Portfolio: https://jagadesh-portfolio-seven.vercel.app/
+Location: Not stated on the public portfolio.
+The portfolio does not list a full-time employer or a detailed employment history.
+
+## Education — B.Tech
+Degree: Bachelor of Technology in Computer Science and Engineering (Artificial Intelligence).
+Institution: Vemu Institute of Technology.
+Study period: 2024–2027.
+Entry type: Lateral entry.
+Status: Current/pursuing, as stated on the portfolio.
+CGPA: 9.21.
+
+## Education — Diploma
+Qualification: Diploma in Computer Science and Engineering.
+Institution: Priyadharshini Institute of Technology and Management.
+Study period: 2021–2024.
+Percentage: 85.94%.
+
+## Education — School
+Qualification: Tenth Standard.
+Institution: Boys Town (E.M) High School.
+Study period: 2020–2021.
+Grade: 8.0/10.0.
+
+## Portfolio milestones — certifications, internship and workshop
+The public portfolio highlights two internships/certifications and one workshop:
+- Machine Learning Using Python — Online Summer Internship Program; certificate earned.
+- Crash Course on Python — Google Certification; certificate earned.
+- Generative AI Workshop — attended; topics included how LLMs work and Prompt Engineering.
+The portfolio summary describes these as 2 internships/certifications and 1 Generative AI workshop. It does not show dates for these milestones.
+Do not misrepresent the workshop as a certification.
+
+## Skills — Programming and languages
+- Python
+- SQL
+
+## Skills — Frameworks and libraries
+- FastAPI
+- Django
+- Django REST Framework
+- LangGraph
+- LangChain
+- Next.js
+- React
+- Tkinter
+
+## Skills — Databases
+- PostgreSQL
+- Redis (in-memory database and Redis concepts)
+- Elasticsearch
+
+## Skills — Distributed systems and architecture
+- Distributed Systems
+- System Design
+- Raft Consensus Algorithm
+- Sharding
+- Leader Election
+- Circuit Breaker Pattern
+- Layer 7 HTTP Load Balancing
+
+## Skills — DevOps and tools
+- Docker
+- Git
+- GitHub
+- GitHub Actions (CI/CD)
+- Supabase
+- pgvector
+
+## Skills — Testing and development methods
+- Software Testing
+- API Testing
+- Postman
+- Agile
+- Waterfall
+- SDLC (Software Development Life Cycle)
+
+## Skills — AI and computer science
+- Data Structures and Algorithms (DSA)
+- Database Management Systems (DBMS)
+- REST APIs
+- AI Workflows
+- Generative AI
+- Retrieval-Augmented Generation (RAG)
+- Large Language Models (LLMs)
+- Prompt Engineering
+
+## Project — Distributed Key-Value Store
+Description: A distributed key-value database using the Raft consensus algorithm for reliable replication, with leader election, fault-tolerant recovery, and a real-time cluster dashboard.
+Technologies: Python, FastAPI, Raft Consensus.
+Live demo: https://distributed-kv-store-d45x.onrender.com/
+GitHub: https://github.com/RANGAM-JAGADESH/distributed-kv-store
+Portfolio availability: Deployed; live demo is linked.
+
+## Project — MyRedis Clone
+Description: An in-memory, Redis-inspired database built from first principles, with sharding, replication, transactions, and leader election.
+Technologies: Python, Redis concepts.
+Live demo: https://myredis-dashboard.onrender.com/
+GitHub: https://github.com/RANGAM-JAGADESH/myredis-clone
+Portfolio availability: Deployed; live demo is linked.
+
+## Project — SearchX
+Description: A search backend powered by Elasticsearch, with Redis caching for faster queries, PostgreSQL for persistent storage, and Docker for consistent deployment.
+Technologies: FastAPI, PostgreSQL, Redis, Docker, Elasticsearch.
+GitHub: https://github.com/RANGAM-JAGADESH/SearchX-Elastic-Search
+Portfolio availability: Code repository linked; no live demo is linked on the portfolio.
+
+## Project — SmartLB (Distributed Load Balancer)
+Description: A Layer 7 HTTP load balancer in Python with Round Robin and five other scheduling algorithms, health monitoring, a circuit breaker, and live metrics.
+Technologies: Python, FastAPI, Docker.
+GitHub: https://github.com/RANGAM-JAGADESH/SmartLB-Distributed-Load-Balancer
+Portfolio availability: Code repository linked; no live demo is linked on the portfolio.
+
+## Project — TripMate AI (Multi-Agent Travel Planner)
+Description: A multi-agent AI travel planner using LangGraph to coordinate Flight, Hotel, and Itinerary agents, generating flight suggestions, hotel recommendations, and day-by-day itineraries.
+Technologies: Python, FastAPI, LangGraph, LangChain, Groq, PostgreSQL, Tavily, AviationStack.
+Live demo: https://tripmate-ai-a-multi-agent-travel-planner-q6c1.onrender.com/
+Portfolio availability: Deployed; live demo is linked.
+
+## Project — Digital Me (AI Talking Avatar)
+Description: An AI-powered talking version of Rangam Jagadesh that answers questions about education, skills, and projects using real documents, with a cartoon avatar that changes expression.
+Technologies: Next.js, FastAPI, Supabase, pgvector, Groq.
+Live demo linked by the portfolio: https://digital-me-phi.vercel.app/
+GitHub: https://github.com/RANGAM-JAGADESH/DIGITAL-ME
+Portfolio availability: Deployed; live demo is linked.
+Note: Use the Digital Me frontend link published by the portfolio as its listed link. The API is separately hosted at https://digital-me-n8hu.onrender.com.
+
+## Project — School Management System
+Description: A full-stack school management system built to understand backend internals. It has 13 Django apps, JWT authentication, and 14 REST APIs tested in Postman, with a React frontend.
+Technologies: Django, Django REST Framework, JWT, React, Postman.
+Notable metrics: 13 Django apps and 14 REST APIs.
+Portfolio availability: Listed in the portfolio; no external repository or live demo link is shown on the homepage.
+
+## Project — Ticket Booking System
+Description: A desktop ticket-booking application built with Tkinter, Python's built-in GUI library. Features include booking and cancelling tickets, checking seat availability, searching shows, and viewing booking history.
+Technologies: Python, Tkinter.
+GitHub: https://github.com/RANGAM-JAGADESH/TICKET-BOOKING-REPRESENTATION-
+Portfolio availability: Code repository linked; no live demo is linked.
+
+## Project — Frozenset Manipulation
+Description: A menu-driven Python program for modifying a frozenset. Because a frozenset cannot be edited directly, it converts the frozenset to a list, makes the change, converts it back, and persists the data in a file.
+Technologies: Python.
+GitHub: https://github.com/RANGAM-JAGADESH/frozenset-manipulation-
+Portfolio availability: Code repository linked; no live demo is linked.
+
+## Portfolio summary metrics
+- Total projects listed: 9.
+- B.Tech CGPA: 9.21.
+- Diploma percentage: 85.94%.
+- School grade: 8.0/10.0.
+- Internships/certifications highlighted: 2.
+- Generative AI workshops highlighted: 1.
+- School Management System: 13 Django apps and 14 REST APIs.
+
+## Information not stated on the public portfolio
+- Current or previous full-time employer and detailed employment history.
+- Dates for the listed internships, certifications, and workshop.
+- Project completion dates.
+- Quantitative usage, performance, or adoption metrics for most projects.
+- Personal location or home address.
+- GitHub follower counts or repository statistics.
+Do not invent these details. If asked, say they are not listed on the public portfolio.
