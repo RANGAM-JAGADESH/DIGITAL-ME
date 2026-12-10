@@ -20,6 +20,28 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 SUGGESTED = {1, 2, 4, 6, 15, 23, 34, 35}
 
 
+def _is_retryable(exc: Exception) -> bool:
+    """Retry rate limits, server errors and connection failures, not invalid requests/models."""
+    status = getattr(exc, "status_code", None)
+    if status is None:
+        return True
+    return status == 429 or status >= 500
+
+
+def _retry_delay(exc: Exception, attempt: int) -> int:
+    status = getattr(exc, "status_code", None)
+    if status == 429:
+        response = getattr(exc, "response", None)
+        headers = getattr(response, "headers", {}) or {}
+        retry_after = headers.get("retry-after")
+        if retry_after:
+            try:
+                return max(2, min(int(float(retry_after)), 60))
+            except (TypeError, ValueError):
+                pass
+    return 6 * (attempt + 1)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
@@ -52,13 +74,19 @@ def main():
                 try:
                     result = generate(question, retrieve(question))
                     break
-                except Exception as exc:  # rate limits on the free tier
-                    wait = 6 * (attempt + 1)
+                except Exception as exc:
+                    if not _is_retryable(exc) or attempt == 2:
+                        print(
+                            f"Q{num}: answer generation failed "
+                            f"({type(exc).__name__}, status={getattr(exc, 'status_code', 'unknown')})"
+                        )
+                        break
+                    wait = _retry_delay(exc, attempt)
                     print(f"  retry Q{num} in {wait}s ({type(exc).__name__})")
                     time.sleep(wait)
             if not result or not result["answer"]:
                 skipped += 1
-                print(f"Q{num}: skipped (no answer after retries)")
+                print(f"Q{num}: skipped (no answer)")
                 continue
 
             vec = embed([question])[0]
@@ -88,7 +116,13 @@ def main():
                     variants = paraphrases(question)
                     break
                 except Exception as exc:
-                    wait = 6 * (attempt + 1)
+                    if not _is_retryable(exc) or attempt == 2:
+                        print(
+                            f"Q{num}: paraphrase generation failed "
+                            f"({type(exc).__name__}, status={getattr(exc, 'status_code', 'unknown')})"
+                        )
+                        break
+                    wait = _retry_delay(exc, attempt)
                     print(f"  retry paraphrases Q{num} in {wait}s ({type(exc).__name__})")
                     time.sleep(wait)
             texts = [question] + variants
