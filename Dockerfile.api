@@ -17,6 +17,8 @@ RUN pip install -r backend/requirements.txt
 RUN python -c "from fastembed import TextEmbedding; TextEmbedding(model_name='sentence-transformers/all-MiniLM-L6-v2')"
 
 COPY backend/app backend/app
+COPY backend/scripts backend/scripts
+COPY data/portfolio.txt data/resume.txt data/faq.txt data/profile_extra.txt data/
 COPY data/style.txt data/style.txt
 
 WORKDIR /srv/backend
