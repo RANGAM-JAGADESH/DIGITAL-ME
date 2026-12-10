@@ -23,7 +23,7 @@ class ServiceBusy(Exception):
 def _saved_response(saved: dict, matched_by: str) -> dict:
     # Saved answers can outlive edits to the source documents. Keep the displayed identity current
     # even before the Supabase answer cache is regenerated.
-    answer_text = re.sub(r"\\bJashu\\b", settings.owner_name, saved["answer"], flags=re.IGNORECASE)
+    answer_text = re.sub(r"\bJashu\b", settings.owner_name, saved["answer"], flags=re.IGNORECASE)
     return {
         "answer": answer_text,
         "emotion": saved["emotion"],
