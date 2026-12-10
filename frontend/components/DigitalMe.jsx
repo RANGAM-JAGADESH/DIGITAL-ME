@@ -15,7 +15,7 @@ const THEMES = [
 ];
 const THEME_IDS = THEMES.map((t) => t.id);
 const GREETING =
-  "Hi, I'm the digital version of Jagadesh, but everyone calls me Jashu. Ask me about my education, skills or projects, or tap one of the questions below.";
+  "Hi, I'm Rangam Jagadesh. Ask me about my education, skills or projects, or tap one of the questions below.";
 
 function readPref(key, fallback) {
   try {
@@ -257,7 +257,7 @@ export default function DigitalMe() {
       <section className="stage" aria-label="Avatar">
         <div className="stage-top">
           <div className="who">
-            <h1>Jagadesh</h1>
+            <h1>Rangam Jagadesh</h1>
             <p>Digital Me · AI version</p>
           </div>
 
@@ -323,7 +323,7 @@ export default function DigitalMe() {
         <p className={`caption ${captionsOn && speaking && caption ? "show" : ""}`}>{caption}</p>
 
         <p className="note">
-          This is an AI, not the real Jagadesh. It answers only from his actual resume and notes,
+          This is an AI representation of Rangam Jagadesh. It answers only from his actual resume and notes,
           and says so when it doesn&apos;t know. Avatar preview: cloned voice and video are coming
           soon.
         </p>
