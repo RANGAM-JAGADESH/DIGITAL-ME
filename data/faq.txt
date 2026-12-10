@@ -10,7 +10,7 @@ A: Hi, I'm Rangam Jagadesh. I'm a final-year B.Tech student at Vemu Institute of
 
 ### Q2. Tell me about your educational background.
 
-A: I'm currently pursuing my B.Tech at Vemu Institute of Technology. Before that, I completed my diploma at Priyadharshini Institute of Technology and Management, Guntur, where I secured 85.94%. I completed my schooling at Boys Town English Medium High School. My educational journey has helped me develop a technical foundation, and I have maintained a CGPA of 9.21 in my B.Tech. Alongside academics, I've been focusing on practical development and learning technologies through projects.
+A: I'm pursuing my B.Tech in Computer Science and Engineering with a specialization in Artificial Intelligence at Vemu Institute of Technology from 2024 to 2027, after joining through lateral entry. My current CGPA is 9.21. Before that, I completed a Diploma in Computer Science and Engineering at Priyadharshini Institute of Technology and Management from 2021 to 2024 with 85.94%. I completed my tenth standard at Boys Town (E.M) High School in 2020–2021 with a grade of 8.0 out of 10.
 
 ### Q3. Why did you choose software development?
 
@@ -147,3 +147,11 @@ A: I believe I can contribute through my Python programming knowledge, backend d
 A: My immediate goal is to start my career as a software or backend developer and gain practical experience working on real-world applications. I want to strengthen my understanding of Python, backend architecture, databases, APIs, system design, and data structures and algorithms. Alongside that, I'm interested in growing towards AI engineering by developing applications involving LLMs, RAG, and AI agents. In the long term, I want to become an engineer who can design, develop, and maintain reliable software systems.
 
 ---
+
+### Q36. What certifications, internships, and workshops have you completed?
+
+A: My public portfolio highlights the Machine Learning Using Python online summer internship and Google's Crash Course on Python certification. It also lists a Generative AI workshop covering how LLMs work and prompt engineering. My broader training records additionally mention ServiceNow University, Prompt Engineering and Blockchain through APSSDC, a 15-day Generative AI lecture program by BKIT Solutions, and a Prompt Engineering lecture by Mentorly. I distinguish the portfolio highlights from the additional training entries rather than presenting every item as the same type of certification.
+
+### Q37. Which projects are listed on your public portfolio?
+
+A: My public portfolio lists nine projects: Distributed Key-Value Store, MyRedis Clone, SearchX, SmartLB, TripMate AI, Digital Me, School Management System, Ticket Booking System, and Frozenset Manipulation. Some have live demos linked, while others are represented by their code repositories or project descriptions. I can explain the purpose, architecture, and technologies of each project based on the available project notes.
