@@ -6,6 +6,7 @@ Usage (from the backend folder, venv active):
     python -m scripts.seed_answers --limit 5    # quick test run
 """
 import argparse
+import sys
 import time
 from pathlib import Path
 
@@ -41,6 +42,7 @@ def main():
             ).fetchall()
         }
         saved = 0
+        skipped = 0
         for num, question, _ in items:
             if args.only_new and num in existing:
                 continue
@@ -55,7 +57,8 @@ def main():
                     print(f"  retry Q{num} in {wait}s ({type(exc).__name__})")
                     time.sleep(wait)
             if not result or not result["answer"]:
-                print(f"Q{num}: skipped (no answer)")
+                skipped += 1
+                print(f"Q{num}: skipped (no answer after retries)")
                 continue
 
             vec = embed([question])[0]
@@ -99,7 +102,9 @@ def main():
             print(f"Q{num}: {question}\n   [{result['emotion']}] {result['answer']}")
             print(f"   + {len(variants)} paraphrases: {variants}\n")
             time.sleep(2.5)  # stay under free-tier rate limits
-        print(f"done, {saved} answers saved")
+        print(f"done, {saved} answers saved, {skipped} skipped")
+        if skipped:
+            sys.exit(1)
 
 
 if __name__ == "__main__":
