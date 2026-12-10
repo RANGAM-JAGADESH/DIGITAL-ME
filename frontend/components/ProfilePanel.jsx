@@ -170,11 +170,20 @@ export default function ProfilePanel({ onAsk }) {
       <section>
         <h3>Find me online</h3>
         <div className="links">
-          {profile.links.map((l) => (
-            <a key={l.label} className="link-btn" href={l.href} target="_blank" rel="noopener noreferrer">
-              {l.label} ↗
-            </a>
-          ))}
+          {profile.links.map((l) =>
+            l.label === "Email" && l.href.startsWith("mailto:") ? (
+              <div key={l.label} className="email-contact">
+                <span className="email-address">{l.href.slice("mailto:".length)}</span>
+                <a className="link-btn" href={l.href}>
+                  Email ↗
+                </a>
+              </div>
+            ) : (
+              <a key={l.label} className="link-btn" href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label} ↗
+              </a>
+            )
+          )}
         </div>
       </section>
     </div>
