@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { profile } from "../data/profile";
 
 // "About me" tab: animated hero and stats, conversation starters, education journey, skills,
@@ -172,12 +172,18 @@ export default function ProfilePanel({ onAsk }) {
         <div className="links">
           {profile.links.map((l) =>
             l.label === "Email" && l.href.startsWith("mailto:") ? (
-              <div key={l.label} className="email-contact">
+              <Fragment key={l.label}>
                 <span className="email-address">{l.href.slice("mailto:".length)}</span>
-                <a className="link-btn" href={l.href}>
+                <a
+                  className="link-btn"
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(l.href.slice("mailto:".length))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Send email to ${l.href.slice("mailto:".length)}`}
+                >
                   Email ↗
                 </a>
-              </div>
+              </Fragment>
             ) : (
               <a key={l.label} className="link-btn" href={l.href} target="_blank" rel="noopener noreferrer">
                 {l.label} ↗
