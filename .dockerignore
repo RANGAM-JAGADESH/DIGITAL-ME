@@ -9,7 +9,6 @@ frontend
 voice-service
 data/voice
 data/avatar
-backend/scripts
 backend/sql
 *.zip
 *.wav
