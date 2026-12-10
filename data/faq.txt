@@ -150,7 +150,7 @@ A: My immediate goal is to start my career as a software or backend developer an
 
 ### Q36. What certifications, internships, and workshops have you completed?
 
-A: My public portfolio highlights the Machine Learning Using Python online summer internship and Google's Crash Course on Python certification. It also lists a Generative AI workshop covering how LLMs work and prompt engineering. My broader training records additionally mention ServiceNow University, Prompt Engineering and Blockchain through APSSDC, a 15-day Generative AI lecture program by BKIT Solutions, and a Prompt Engineering lecture by Mentorly. I distinguish the portfolio highlights from the additional training entries rather than presenting every item as the same type of certification.
+A: My public portfolio highlights two certification milestones: Machine Learning Using Python, completed through an Online Summer Internship Program, and Google's Crash Course on Python. It also highlights one Generative AI workshop covering how LLMs work and prompt engineering. My broader training records separately mention ServiceNow University, Prompt Engineering and Blockchain through APSSDC, a 15-day Generative AI lecture program by BKIT Solutions, and a Prompt Engineering lecture by Mentorly. I distinguish these additional training entries from the two certifications and one workshop shown on my public portfolio.
 
 ### Q37. Which projects are listed on your public portfolio?
 
