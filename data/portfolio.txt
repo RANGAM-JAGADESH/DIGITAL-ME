@@ -7,6 +7,7 @@ Source priority: This file is the primary source for public-facing identity, edu
 ## Personal profile
 Full name: Rangam Jagadesh
 Professional title shown: Software Engineer & GenAI learner
+Portfolio bio: I build reliable backend systems in Python, from a Raft-based distributed database to a multi-agent AI travel planner, and I am learning Generative AI. I am studying B.Tech in Computer Science and Engineering (Artificial Intelligence) at Vemu Institute of Technology. I like building reliable, scalable backend systems in Python with FastAPI and Django, and I am interested in software testing, API testing and CI/CD practices.
 Email shown: jashu9392@gmail.com
 GitHub: https://github.com/RANGAM-JAGADESH
 LinkedIn: https://www.linkedin.com/in/rangam-jagadesh-b88b42358
@@ -117,7 +118,7 @@ GitHub: https://github.com/RANGAM-JAGADESH/SearchX-Elastic-Search
 Portfolio availability: Code repository linked; no live demo is linked on the portfolio.
 
 ## Project — SmartLB (Distributed Load Balancer)
-Description: A Layer 7 HTTP load balancer in Python with Round Robin and five other scheduling algorithms, health monitoring, a circuit breaker, and live metrics.
+Description: A Layer 7 HTTP load balancer in Python with Round Robin and four other scheduling algorithms, health monitoring, a circuit breaker, and live metrics.
 Technologies: Python, FastAPI, Docker.
 GitHub: https://github.com/RANGAM-JAGADESH/SmartLB-Distributed-Load-Balancer
 Portfolio availability: Code repository linked; no live demo is linked on the portfolio.
