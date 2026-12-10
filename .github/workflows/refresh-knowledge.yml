@@ -10,6 +10,7 @@ on:
       - "data/resume.txt"
       - "data/faq.txt"
       - "data/profile_extra.txt"
+      - "data/tripmate_technical.txt"
       - "backend/scripts/ingest.py"
       - "backend/scripts/seed_answers.py"
       - "backend/app/chunking.py"
