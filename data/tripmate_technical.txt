@@ -79,3 +79,7 @@ If asked about failure handling, explain only these implemented behaviors and st
 
 ## Interview answer guidance
 When asked a technical question, answer from these verified details. Distinguish implemented behavior from possible future improvements. If a detail is not covered here or in retrieved source documents, say it is not documented in the available project notes rather than guessing.
+
+
+## Knowledge-base maintenance
+This file is included in the Digital Me document ingestion source list as tripmate_technical.txt. Changes to this file trigger the Refresh Digital Me Knowledge Base workflow.
