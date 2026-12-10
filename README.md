@@ -17,7 +17,7 @@ question
    └─ otherwise ► search my documents (RAG) ► LLM writes the answer ► emotion tag ► avatar speaks
 ```
 
-- **RAG:** my resume, FAQ and notes are cut into labeled chunks, turned into vectors and stored in Postgres with pgvector. Each question retrieves the 5 closest chunks, and the LLM must answer only from them, or say it doesn't know.
+- **RAG:** my public portfolio (primary source), resume, FAQ and supporting notes are cut into labeled chunks, turned into vectors and stored in Postgres with pgvector. Each question retrieves the 5 closest chunks, and the LLM must answer only from them, or say it doesn't know.
 - **Saved answers:** 33 pre-generated answers, each with about 6 paraphrases, so common questions are instant and free.
 - **Avatar:** an SVG cartoon with five emotions, blinking, eye movement and mouth shapes while speaking. It uses the browser's voice for now.
 
