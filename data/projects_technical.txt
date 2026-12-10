@@ -1,0 +1,210 @@
+# Verified Technical Notes — Portfolio Projects (Eight Projects)
+
+These notes supplement tripmate_technical.txt, which contains the separate verified TripMate AI analysis. Together, the two files cover the user's nine portfolio projects.
+
+Source repositories inspected on the main branch:
+- TruthLens AI: https://github.com/RANGAM-JAGADESH/TruthLens-AI
+- SearchX: https://github.com/RANGAM-JAGADESH/SearchX-Elastic-Search
+- MyRedis Clone: https://github.com/RANGAM-JAGADESH/myredis-clone
+- Distributed Key-Value Store: https://github.com/RANGAM-JAGADESH/distributed-kv-store
+- SmartLB (full implementation): https://github.com/RANGAM-JAGADESH/SmartLB-Distributed-Load-Balancer
+- SmartLB (early scaffold): https://github.com/RANGAM-JAGADESH/SmartLB
+- Ticket Booking Representation: https://github.com/RANGAM-JAGADESH/TICKET-BOOKING-REPRESENTATION-
+- CI/CD TestFlow: https://github.com/RANGAM-JAGADESH/cicd-testflow-
+- Hand Cricket: https://github.com/RANGAM-JAGADESH/HAND_CRICKET
+
+Answer technical questions using implementation details below. Distinguish code that exists from README claims, roadmap items, and future enhancements. Do not invent features or claim production-grade guarantees from educational simulations.
+
+## 1. TruthLens AI
+
+### Purpose and stack
+TruthLens AI investigates factual claims by extracting a claim from user input, searching the web for sources, classifying evidence, and producing a cautious verdict. The inspected repository uses React 19, Vite, Tailwind CSS, FastAPI, SQLAlchemy, Alembic, LangGraph, Groq, Tavily, PostgreSQL, bcrypt, and PyJWT. The frontend is deployed separately from the backend.
+
+### Actual LangGraph workflow
+The graph is a fixed sequential StateGraph:
+START -> extract_claim -> generate_search_queries -> search_web -> analyze_sources -> extract_evidence -> generate_verdict -> save_investigation -> END.
+
+InvestigationState is a TypedDict containing the original and normalized claim, claim type, entities, key terms, search queries, search results, sources, evidence, verdict, confidence, reason, investigation ID, status, and errors. The graph does not define conditional edges or dynamic routing in the inspected workflow.
+
+Node behavior:
+- extract_claim: asks the Groq service to normalize and classify the claim and identify entities/key terms.
+- generate_search_queries: asks Groq for search queries, removes blanks/duplicates, and limits the list to five. If query generation fails with a non-configuration exception or returns no usable queries, it falls back to searching the normalized claim.
+- search_web: calls Tavily for each query, catches individual search errors and continues with remaining queries, deduplicates results by URL, and records errors in state.
+- analyze_sources: converts search results to source records, truncates snippets, sorts by relevance score, and limits the number of sources using configuration.
+- extract_evidence: classifies source excerpts as supporting, contradicting, neutral, or uncertain using the Groq-backed EvidenceService. If classification fails, EvidenceService preserves the excerpt as uncertain with low quality rather than discarding it.
+- generate_verdict: creates a structured verdict using the available evidence.
+- save_investigation: persists source records, evidence records, verdict, confidence, reason, and status through InvestigationService.
+
+### Verdict and retry behavior
+Supported verdicts are TRUE, MOSTLY_TRUE, MIXED, MOSTLY_FALSE, FALSE, and UNVERIFIED. UNVERIFIED is a real cautious outcome when usable evidence is absent or insufficient. verdict_failed is a technical failure state and is not the same as UNVERIFIED.
+VerdictService validates the structured model output and retries verdict generation once when the output is malformed or invalid. This is a local retry inside the verdict service, not a LangGraph-wide retry policy. If verdict generation still fails, the graph records verdict_failed while retaining collected evidence.
+Confidence is a 0.0–1.0 assessment based on evidence agreement and quality; it is not a calibrated probability that the claim is objectively true.
+
+### Persistence, API, and authentication
+SQLAlchemy models and Alembic migrations manage PostgreSQL tables for users, investigations, sources, and evidence. The API includes POST /api/fact-check, GET /api/fact-check/{id}, GET /api/history, authentication routes under /api/auth, and dashboard routes.
+Authentication uses bcrypt password hashing and JWTs in HTTP-only cookies. Register/login have lightweight in-memory rate limiters; this is per-process, not globally distributed across multiple backend instances.
+Important source discrepancy: README text describes unauthenticated fact-checking, but the inspected POST /api/fact-check route depends on get_current_user. Do not promise anonymous creation based on the README. The result route permits public access to records whose user_id is null, while authenticated records are owner-only and return 404 to other users.
+The inspected backend route also includes health endpoints and monitoring/dashboard statistics.
+
+### Interview accuracy
+- The graph is sequential, not conditionally routed.
+- Tavily errors are caught per query and remaining queries continue.
+- Evidence classification failures are preserved as uncertain evidence.
+- Verdict generation has one local retry; this is not a general retry policy for every node or external service.
+- PostgreSQL persistence is through SQLAlchemy/InvestigationService, not LangGraph PostgresSaver.
+- Do not claim the AI verdict is guaranteed correct; the product itself warns that it is an evidence-based AI assessment.
+
+## 2. SearchX — Elasticsearch Search Engine Backend
+
+### Purpose and stack
+SearchX is a product-search backend built with Python, FastAPI, Elasticsearch, PostgreSQL, Redis, SQLAlchemy, Pydantic, and Docker Compose. PostgreSQL stores product records and search logs; Elasticsearch provides search and indexing; Redis caches repeated query responses.
+
+### Search request flow
+GET /search accepts query text plus pagination and filters such as brand, category, minimum/maximum price, minimum rating, in-stock, and sort order.
+The inspected search_products function:
+1. trims and lowercases the query;
+2. builds an Elasticsearch bool query with multi_match across title^5, brand^3, category^2, and description;
+3. uses best_fields matching with fuzziness AUTO;
+4. applies optional brand/category/price/rating/stock filters;
+5. requests pagination, highlights, and aggregations for brands, categories, price ranges, ratings, and stock;
+6. serializes the query body as a Redis cache key;
+7. returns cached JSON when present, otherwise calls Elasticsearch;
+8. builds result/facet data, caches it in Redis for 300 seconds, records timing/cache metrics, and returns the response.
+
+The Elasticsearch client is created from ELASTICSEARCH_URL. Redis is configured using REDIS_HOST and REDIS_PORT. The API also exposes autocomplete, recommendations, analytics, cache statistics/clear, health, and metrics endpoints.
+
+### Indexing, autocomplete, and recommendations
+The product synchronization script reads Product rows from PostgreSQL through SQLAlchemy and indexes documents into the Elasticsearch products index. Indexed fields include product_id, title, description, brand, category, price, rating, stock, image_url, and a completion suggest field.
+Autocomplete uses Elasticsearch's completion suggester on the suggest field.
+Similar-product recommendations use Elasticsearch more_like_this over title, description, brand, and category while excluding the selected product ID. Other recommendation modules provide popular, trending, and recently viewed/product recommendation behavior.
+
+### Important accuracy note: fallback
+The README describes PostgreSQL fallback when Elasticsearch is unavailable or returns no results. However, the inspected app/search/queries.py path directly calls es.search and does not implement a PostgreSQL fallback or catch Elasticsearch failure. PostgreSQL is confirmed as the persistent product store and indexing source, but do not claim a working fallback unless a later source-code revision implements it.
+Likewise, do not claim semantic/vector search: the README lists vector/hybrid search as future enhancements.
+
+## 3. MyRedis Clone
+
+### Purpose and stack
+MyRedis Clone is a Redis-inspired in-memory key-value server implemented in Python. The inspected code uses TCP sockets, threads, OrderedDict, JSON persistence, append-only file logging, sharding, replica processes, Pub/Sub, transactions, WATCH-style version checks, and Raft-inspired leader-election/heartbeat modules. It is a learning implementation, not a claim of full Redis protocol or production Raft compatibility.
+
+### Server and commands
+server.py opens a TCP server on 127.0.0.1:6379 and handles clients in separate threads. It parses simple whitespace-separated text commands. The visible commands include PING, SET, GET, DEL, KEYS, EXISTS, INFO, EXPIRE, TTL, SUBSCRIBE, PUBLISH, BGREWRITEAOF, MULTI, QUEUE, EXEC, DISCARD, WATCH, and UNWATCH.
+DataStore stores keys in an OrderedDict, tracks hit/miss/eviction/request metrics, supports TTL expiry, and enforces an LRU capacity. The inspected source sets max_keys to 3, which is a small demonstration default.
+
+### Persistence
+The store writes a JSON dump through save_data/load_data and appends SET/DEL/EXPIRE commands to appendonly.aof. Startup loads JSON data and replays the AOF. The inspected AOF replay function explicitly replays SET and DEL; it does not restore EXPIRE commands in the same way. BGREWRITEAOF calls the rewrite helper.
+Do not describe this as Redis-compatible RDB/AOF internals; it is a custom simplified persistence implementation.
+
+### Sharding, replication, and coordination
+The sharding module hashes a key with MD5 and uses modulo over two configured shard endpoints (127.0.0.1:6385 and :6386). The main server routes SET and GET through shard_router. The inspected server routes other commands such as DEL and KEYS directly to its local db, so not every command follows the same sharding path.
+After a successful sharded SET, the server sends the SET command to replica ports 6380 and 6381. The replica process accepts HEARTBEAT, REQUEST_VOTE, and SET replication messages.
+The code includes randomized election timeouts, candidate/leader/follower roles, term values, request-vote handling, heartbeat messages, and majority counting across a configured three-node cluster. It is accurate to call this Raft-inspired leader election and heartbeat behavior. Do not claim a complete production Raft consensus implementation, replicated commit log, or strong consistency guarantee: the inspected implementation does not show the full Raft log/commit protocol.
+Transactions queue a limited set of SET/DEL commands and execute them against the local DataStore. WATCH uses in-memory version counters; the main server increments watched-key versions after successful sharded SET operations.
+
+### Interview accuracy
+Explain the custom TCP command server, OrderedDict/LRU, JSON + AOF persistence, MD5 modulo sharding, replica SET propagation, Pub/Sub, transaction queue, WATCH version validation, and Raft-inspired election. Be explicit that command routing and persistence/replication behavior are simplified and not all commands are consistently sharded.
+
+## 4. Distributed Key-Value Store using Raft Concepts
+
+### Purpose and stack
+This is a Python/FastAPI multi-node key-value-store simulation using local JSON files for the key-value data, Raft-style logs, persistent election state, snapshots, and a dashboard. It exposes separate node processes (the code references localhost ports 8000, 8001, and 8002).
+
+### Write and replication flow
+POST /set is restricted to the leader according to is_leader(). The leader appends a SET entry to its local Raft log, sends the entry to follower /replicate_log endpoints, and counts acknowledgements (starting with the leader's own vote). If at least two acknowledgements are received in the three-node configuration, it marks the entry committed, persists commit_index, notifies followers through /commit_log, updates the local store, and sends a /replicate update.
+The key-value store persists data in storage.json. Raft logs are persisted per node in JSON files. Snapshot creation writes the current store to snapshot.json; the code triggers snapshotting when the log length reaches at least ten entries and truncates the log afterward. Startup recovery loads the snapshot and replays committed SET log entries.
+
+### Election and heartbeat behavior
+The code includes heartbeat polling, election timeouts, candidate/leader/follower roles, vote requests, and a leader monitor. Followers start a heartbeat monitor and attempt elections when heartbeats time out. The dashboard exposes leader, role, logs, commit index, counters, events, cluster health, and storage state.
+
+### Important accuracy note: simplified Raft
+This repository demonstrates Raft concepts but should not be represented as a complete, formally correct Raft implementation. The inspected /request_vote route grants a vote based on whether voted_for is empty and does not validate candidate log freshness or a term supplied by the candidate. The election code has limited peer selection. Replication helpers for state updates and commit notifications do not validate every follower response. The DELETE endpoint directly changes the local store and is not guarded by the leader check or the replicated-log write path in the inspected main.py.
+Describe the implemented project as a Raft-inspired educational distributed KV simulation with leader-gated SET, majority acknowledgement for the SET log path, JSON persistence, snapshots, and recovery. Do not claim every write operation is consensus-committed or that it provides full Raft safety guarantees.
+
+### API examples
+- POST /set?key=...&value=... — leader-only SET path
+- GET /get/{key} — read a value
+- DELETE /delete/{key} — delete from local store in inspected route
+- POST /replicate and POST /replicate_log — follower replication endpoints
+- POST /commit_log — follower commit notification
+- GET /heartbeat, /request_vote, /leader, /logs, /commit_index, /recover, /dashboard, /health, /metrics, /events, /stats, /cluster_health — coordination and monitoring endpoints
+
+## 5. SmartLB — Layer 7 HTTP Load Balancer
+
+### Canonical repository
+Use https://github.com/RANGAM-JAGADESH/SmartLB-Distributed-Load-Balancer as the primary implementation. The separate https://github.com/RANGAM-JAGADESH/SmartLB repository is an early scaffold with a first-backend-only proxy and planned features; do not mix its behavior with the fuller implementation.
+
+### Purpose and stack
+SmartLB is a Python Layer 7 HTTP reverse proxy/load balancer built with FastAPI, HTTPX AsyncClient, Uvicorn, Pydantic Settings, pytest, Jinja2, Chart.js, and Docker Compose. It has a gateway process, a scheduler/algorithm manager, an in-memory backend pool, backend FastAPI processes, a background health checker, a circuit-breaker registry, a metrics collector, and a separate dashboard process.
+
+### Request lifecycle
+Client request -> FastAPI gateway catch-all route -> ReverseProxy -> Scheduler -> active strategy from AlgorithmManager -> selected healthy backend -> HTTPX forwards request -> response is relayed to client.
+The gateway does not select a backend directly; the scheduler delegates to the configured strategy. AlgorithmManager maps configured algorithm names to registered strategy classes and caches strategy instances.
+
+### Implemented algorithms
+- Round Robin: rotates through currently healthy backends.
+- Smooth Weighted Round Robin: uses per-backend current weights so higher-weight backends receive proportionally more traffic with smoother distribution.
+- Least Connections: chooses the healthy backend with the fewest active connections.
+- Least Response Time: chooses by response_time_ms * (1 + active_connections).
+- IP Hash: stable MD5 hash of client IP modulo the number of healthy backends; provides basic affinity, but mapping can shift when the healthy pool changes.
+
+The inspected config defines IP_HASH as the active_algorithm default, while README prose describes round_robin as the default. Treat the config file as the implementation source and avoid stating a default unless qualified.
+
+### Health, retries, circuit breaker, and observability
+The async HealthChecker probes backend /health endpoints concurrently in a background loop. Backend health uses hysteresis: a configured consecutive-failure threshold marks a backend unhealthy and a consecutive-success threshold restores it. The README/config defaults describe a five-second check interval, three failures to mark down, and two successes to recover.
+The reverse proxy uses one shared HTTPX AsyncClient, applies request/connect timeouts, filters hop-by-hop headers, and retries failed backend attempts by asking the scheduler for a different backend where possible. The documented default retry count is two. Exhausted connection/open-circuit failures produce 502; timeouts produce 504; no healthy backend produces 503.
+A per-backend circuit breaker tracks closed/open/half-open states and allows recovery trials after a configured timeout.
+Metrics include request counts, successes/failures, retries, requests per second, average latency, p95/p99 latency, and backend usage. The separate dashboard uses FastAPI/Jinja2/Chart.js. The README reports 70 unit/integration tests and Docker Compose support; this is repository documentation, not a fresh test execution in this analysis.
+The proxy buffers the complete backend response body rather than streaming it; this is documented as a tradeoff to support retry decisions before returning a response.
+
+### Older SmartLB scaffold
+The separate SmartLB repository contains a minimal FastAPI proxy selecting BACKENDS[0], simple backend servers, and a README that labels round robin, weighted round robin, least connections, least latency, health checks, circuit breaker, retries, metrics, dashboard, and Docker support as planned. Its main.py is empty and the README is misspelled REAME.md. Do not attribute the full implementation to this early scaffold.
+
+## 6. Ticket Booking Representation
+
+### Purpose and stack
+This is a desktop GUI demonstration written in Python with Tkinter. It maintains three in-memory shows (morning, afternoon, evening), each initialized with 100 seats. The GUI offers show listing, booking, cancellation, seat availability, booking history, show search, total-ticket count, and exit.
+
+### Data and behavior
+The TicketBookingSystem class stores show seat counts in a Python dictionary and booking/cancellation messages in a list. It has a simple login dialog and message-box based UI. The inspected code does not use a database, REST API, server, or durable storage; state is lost when the application exits.
+
+### Limitations to describe honestly
+The inspected file has hardcoded demonstration login credentials; never disclose credential values. Booking/cancellation input validation is incomplete. The cancel flow reads ticket count as text and adds it to an integer seat count, which can raise a type error. The booking/cancel methods also declare extra required parameters even though their Tkinter button callbacks invoke them without arguments, so those callbacks need correction. Do not present this as a production ticketing platform or a concurrent multi-user booking system.
+
+## 7. CI/CD TestFlow
+
+### Purpose and stack
+CI/CD TestFlow is a deliberately small full-stack demonstration focused on automated testing and delivery. It uses Python 3.12, FastAPI, Pydantic, Pytest, React, TypeScript, Vite, Tailwind CSS, Docker, GitHub Actions, and GitHub Container Registry (GHCR).
+
+### Application behavior
+The FastAPI backend serves /health, GET /items, POST /items, GET /items/{id}, and GET /pipeline/status. Pydantic ItemCreate validates name length and description length. The application uses a Python dictionary as an in-memory item store, seeded with two example items; it does not use a database. Data resets on process restart.
+The Dockerfile is multi-stage: it builds the React frontend and packages the built UI with the FastAPI app in one image. FastAPI serves both API routes and the static frontend build when present. The README documents the API on port 8000.
+
+### CI/CD workflow
+The GitHub Actions workflow triggers on pushes to main, pull requests targeting main, and manual workflow_dispatch.
+1. Test job checks out code, sets up Python 3.12, installs backend requirements-dev, and runs pytest.
+2. Build job depends on tests and builds the Docker image without pushing.
+3. Deploy job depends on build and runs only for main branch non-pull-request events. It logs into GHCR using the built-in GITHUB_TOKEN and publishes latest and commit-SHA tags.
+4. An optional Render deploy hook is called only when RENDER_DEPLOY_HOOK_URL is configured.
+Do not claim that Render deployment always occurs; it is optional. Do not claim database persistence.
+
+## 8. Hand Cricket Game
+
+### Purpose and stack
+A simple command-line hand-cricket game written in Python. It uses input(), random, and time; it has no web framework, database, network service, or GUI.
+
+### Game flow in source
+The script displays a welcome message, asks the player to choose heads/tails for a random toss, and if the player wins asks whether to bat or bowl. If the computer wins, it randomly chooses bat or bowl. The player and computer choose run/ball values in the 0–6 or 1–6 range depending on the innings path; matching values represent a wicket. It tracks scores in local variables and prints a final winner/tie message.
+
+### Implementation caveats
+The inspected script has unfinished control flow and validation issues. In the player-bats-first branch, the first batting loop does not break when the player is out, so execution may never reach the second innings. An invalid toss choice can also leave the decision variable unset. Some input and score messages are inconsistent. Describe the game concept and current console implementation, but do not claim a polished or fully tested game flow.
+
+## Cross-project interview guidance
+- Explain the architecture in terms of actual source files and execution flow, not only technology names.
+- Be clear about which projects use PostgreSQL/SQLAlchemy and which use JSON files or in-memory dictionaries.
+- Distinguish the full SmartLB implementation from the early SmartLB scaffold.
+- Do not call the Distributed KV Store or MyRedis Clone a production-grade complete Raft implementation.
+- Do not claim SearchX PostgreSQL fallback until implemented in the search path.
+- Do not claim database persistence for Ticket Booking or CI/CD TestFlow.
+- Do not claim automatic retries/fallback in TripMate AI; its separate verified notes describe the actual behavior.
+- When asked about a feature that is not present in these notes or source evidence, say it is not confirmed in the available code rather than inventing an answer.
+
