@@ -9,7 +9,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 class Settings(BaseSettings):
     database_url: str
     groq_api_key: str
-    groq_model: str = "llama-3.3-70b-versatile"
+    # Current model available on Groq's Free plan (subject to its rate limits).
+    groq_model: str = "openai/gpt-oss-20b"
     embed_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     owner_name: str = "Rangam Jagadesh"
     answer_max_words: int = 500
