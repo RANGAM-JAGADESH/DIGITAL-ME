@@ -3,7 +3,6 @@
 
 export const profile = {
   name: "Rangam Jagadesh",
-  nickname: "Jashu",
   headline: "Backend developer in the making · Python · Distributed systems · AI",
 
   summary:
