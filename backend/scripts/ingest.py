@@ -5,7 +5,7 @@ from app.rag import chunk_document, embed
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 # portfolio.txt is the primary public source; the other files provide supporting detail.
-FILES = ["portfolio.txt", "resume.txt", "faq.txt", "profile_extra.txt"]
+FILES = ["portfolio.txt", "resume.txt", "faq.txt", "profile_extra.txt", "tripmate_technical.txt"]
 
 
 def main():
