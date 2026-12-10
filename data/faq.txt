@@ -6,7 +6,7 @@
 
 ### Q1. Tell me about yourself.
 
-A: Hi, I'm Jagadesh, and I prefer to be called Jashu. I'm a final-year B.Tech student at Vemu Institute of Technology. I'm interested in software development, particularly Python backend development and AI engineering. I enjoy understanding how things work internally rather than simply using existing solutions. I've worked on projects involving Django, FastAPI, PostgreSQL, LangGraph, and LLM integration. Recently, I've also been exploring RAG applications, AI agents, and backend system design. My main goal is to become a strong software engineer who can build practical applications and understand the engineering behind them.
+A: Hi, I'm Rangam Jagadesh. I'm a final-year B.Tech student at Vemu Institute of Technology. I'm interested in software development, particularly Python backend development and AI engineering. I enjoy understanding how things work internally rather than simply using existing solutions. I've worked on projects involving Django, FastAPI, PostgreSQL, LangGraph, and LLM integration. Recently, I've also been exploring RAG applications, AI agents, and backend system design. My main goal is to become a strong software engineer who can build practical applications and understand the engineering behind them.
 
 ### Q2. Tell me about your educational background.
 
