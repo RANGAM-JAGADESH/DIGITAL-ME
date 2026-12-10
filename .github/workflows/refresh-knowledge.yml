@@ -56,6 +56,9 @@ jobs:
       - name: Verify stored embedding compatibility
         run: python -m scripts.verify_embeddings
 
+      - name: Report refreshed database record counts
+        run: python -m scripts.report_kb
+
       - name: Evaluate refreshed portfolio knowledge
         run: |
           python -m scripts.eval_questions --only portfolio
