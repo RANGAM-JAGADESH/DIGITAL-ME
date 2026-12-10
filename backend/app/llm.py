@@ -68,20 +68,14 @@ CONTEXT:
         {"role": "system", "content": system},
         {"role": "user", "content": question},
     ]
-    try:
-        resp = _client.chat.completions.create(
-            model=settings.groq_model,
-            messages=messages,
-            response_format={"type": "json_object"},
-            temperature=0.4,
-        )
-    except Exception:
-        # some models reject JSON mode; retry as plain text and parse ourselves
-        resp = _client.chat.completions.create(
-            model=settings.groq_model,
-            messages=messages,
-            temperature=0.4,
-        )
+    # GPT-OSS supports JSON mode. Let API errors reach the seeder so it can
+    # retry only transient failures instead of repeating invalid-model requests.
+    resp = _client.chat.completions.create(
+        model=settings.groq_model,
+        messages=messages,
+        response_format={"type": "json_object"},
+        temperature=0.4,
+    )
     data = _parse(resp.choices[0].message.content or "")
     emotion = data.get("emotion", "neutral")
     return {
