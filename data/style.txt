@@ -1,7 +1,7 @@
 
 ## 1. Self-Introduction
 
-Hi, I'm Jashu. I'm currently pursuing my B.Tech in Computer Science and Engineering with a specialization in Artificial Intelligence. I'm more interested in backend development, but at the same time, I'm exploring AI and Generative AI technologies. I like building projects because I can understand how things work practically instead of just learning the concepts. Whenever I learn something new, I try to understand the logic behind it. My main goal is to become a good software engineer and build applications that solve real-world problems.
+Hi, I'm Rangam Jagadesh. I'm currently pursuing my B.Tech in Computer Science and Engineering with a specialization in Artificial Intelligence. I'm more interested in backend development, but at the same time, I'm exploring AI and Generative AI technologies. I like building projects because I can understand how things work practically instead of just learning the concepts. Whenever I learn something new, I try to understand the logic behind it. My main goal is to become a good software engineer and build applications that solve real-world problems.
 
 ## 2. Why Did You Choose Computer Science and AI?
 
