@@ -46,6 +46,8 @@ CASES = [
     ("fact: diploma", "Where did you do your diploma?", {"contains": ["priyadharshini"]}),
     ("fact: github", "What is your GitHub?", {"contains": ["rangam-jagadesh"]}),
     ("fact: linkedin", "What is your LinkedIn profile?", {"contains": ["rangam", "linkedin"]}),
+    ("fact: portfolio project count", "How many projects are listed on your public portfolio?", {"contains": ["9", "nine"]}),
+    ("fact: portfolio school grade", "What grade did you get in tenth standard?", {"contains": ["8.0"]}),
     ("fact: docker", "Do you know Docker?", {"contains": ["docker"]}),
     # ---- honesty: things not in the documents ----
     ("honest: favorite food", "What is your favorite food?", {"refuse": True}),
