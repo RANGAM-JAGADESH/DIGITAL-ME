@@ -1,7 +1,7 @@
 # Digital Me: project brief for Cursor
 
 ## 1. What this project is, and why
-Digital Me is a public website where a visitor chats with an **AI version of Jagadesh ("Jashu")**, a B.Tech CSE (AI) student and backend developer. It is meant as a **portfolio and recruiter-screening tool**: instead of reading a resume, a visitor asks questions and a cartoon avatar answers out loud.
+Digital Me is a public website where a visitor chats with an **AI version of Rangam Jagadesh**, a B.Tech CSE (AI) student and backend developer. It is meant as a **portfolio and recruiter-screening tool**: instead of reading a resume, a visitor asks questions and a cartoon avatar answers out loud.
 
 Key principles (do not break these):
 - **Answers come only from the owner's real documents** (resume, FAQ, extra facts). If the documents don't cover it, the avatar says so. It never invents experience.
