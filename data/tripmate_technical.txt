@@ -1,0 +1,81 @@
+# TripMate AI — Verified Technical Implementation Notes
+
+Source repository: https://github.com/RANGAM-JAGADESH/Tripmate-AI---A-multi-Agent-Travel-Planner-With-LangGraph
+Default branch inspected: main
+Evidence reviewed: README.md, app.py, backend.py, requirements.txt, tools/flight_tool.py, tools/tavily_tool.py.
+Purpose: factual technical knowledge for Digital Me. Prefer these implementation notes over generic project-summary wording for detailed engineering questions.
+
+## Project purpose
+TripMate AI accepts a natural-language travel request and returns flight information, hotel research, a generated itinerary, and a consolidated final response through a FastAPI application.
+
+## Verified technology stack
+- Python
+- FastAPI and Uvicorn for the API/web application
+- LangGraph StateGraph for orchestration
+- LangChain message classes and ChatGroq for LLM calls
+- Groq model configured in backend.py as llama-3.3-70b-versatile
+- AviationStack REST API for live flight/status information
+- Tavily search for hotel research
+- PostgreSQL through psycopg
+- langgraph-checkpoint-postgres PostgresSaver for graph checkpoint persistence
+- Jinja2 templates and static assets for the web interface
+
+## Request lifecycle
+1. FastAPI exposes POST /api/travel. The request body contains message and an optional thread_id.
+2. The handler trims and validates the message; an empty message receives HTTP 400.
+3. The handler calls run_travel_agent(user_input, thread_id).
+4. If no thread_id is supplied, the backend creates one using a UUID.
+5. The graph is invoked with a configurable thread_id and initial TravelState.
+6. The graph executes these nodes in a fixed sequence: flight_agent -> hotel_agent -> itinerary_agent -> final_agent.
+7. The final response is returned with thread_id, answer, flight_results, hotel_results, itinerary, and llm_calls.
+
+## LangGraph state and nodes
+TravelState is a TypedDict containing:
+- messages: Annotated list of LangChain messages, using operator.add as the reducer
+- user_query: original user request
+- flight_results: flight search output
+- hotel_results: hotel search output
+- itinerary: generated itinerary
+- llm_calls: counter updated by each node
+
+Node responsibilities:
+- flight_agent calls search_flights(user_query), stores flight_results, appends a short AIMessage, and increments llm_calls.
+- hotel_agent builds a hotel-search query from user_query, calls tavily_search, stores hotel_results, appends a short AIMessage, and increments llm_calls.
+- itinerary_agent prompts Groq with the user request, flight results, and hotel results to create a practical, budget-aware itinerary; it stores the model output and increments llm_calls.
+- final_agent prompts Groq to combine the request, flight results, hotel results, and itinerary into a structured final travel response; it increments llm_calls.
+
+## Graph routing: important accuracy note
+The current source defines fixed sequential edges:
+START -> flight_agent -> hotel_agent -> itinerary_agent -> final_agent -> END.
+The inspected graph does not define conditional edges or dynamic agent routing. Do not claim conditional routing unless the source code is later changed.
+
+## PostgreSQL persistence: important accuracy note
+The backend creates a psycopg connection using DATABASE_URL, autocommit=True, and dict_row. It creates a LangGraph PostgresSaver using that connection, calls checkpointer.setup(), and compiles the graph with checkpointer=checkpointer. run_travel_agent supplies configurable.thread_id when invoking the graph.
+This is the implemented LangGraph checkpoint persistence mechanism. Do not describe it as a custom state store or claim additional application-specific conversation tables unless verified elsewhere.
+
+## Flight integration
+tools/flight_tool.py calls the AviationStack flights endpoint using requests.get with a 30-second timeout. It parses city/country/IATA references into departure and arrival airport codes, then formats returned airline, flight number, status, departure, arrival, schedule, terminal/gate and delay fields.
+The code explicitly notes AviationStack supplies live/status flight data and not ticket prices.
+Request exceptions and invalid JSON are caught and converted to explanatory strings. API error payloads and empty results are also converted to text messages.
+Do not claim a ticket-booking or fare-pricing integration.
+
+## Hotel research integration
+tools/tavily_tool.py uses TavilyClient.search with max_results=5. It returns each result's title, URL and a shortened content snippet.
+The inspected function has no explicit retry loop or fallback provider. Do not claim automatic hotel API retries or fallback mechanisms.
+
+## Error handling and reliability: important accuracy note
+- The FastAPI /api/travel handler catches exceptions, prints a traceback, and returns HTTP 500 with success=false and the exception text.
+- Flight search catches requests.RequestException and invalid JSON, and returns text describing the failure.
+- Tavily search is called directly; no explicit retry/fallback logic appears in the inspected tool function.
+- No explicit LangGraph node retry policy or conditional recovery route appears in backend.py.
+- The existence of PostgresSaver provides checkpoint persistence; it does not itself prove external API failure recovery or automatic retries.
+If asked about failure handling, explain only these implemented behaviors and state that explicit retry/fallback orchestration is not present in the inspected code.
+
+## API endpoints
+- GET / returns the Jinja2 index.html template.
+- POST /api/travel accepts {message, thread_id?} and returns success, thread_id, answer, flight_results, hotel_results, itinerary, and llm_calls.
+- GET /health returns an API health status.
+- GET /favicon.ico returns an empty JSON response.
+
+## Interview answer guidance
+When asked a technical question, answer from these verified details. Distinguish implemented behavior from possible future improvements. If a detail is not covered here or in retrieved source documents, say it is not documented in the available project notes rather than guessing.
