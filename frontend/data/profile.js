@@ -16,7 +16,7 @@ export const profile = {
   facts: [
     { value: 9.21, decimals: 2, label: "B.Tech CGPA" },
     { value: 9, label: "Projects built" },
-    { value: 6, label: "Certifications" },
+    { value: 7, label: "Certifications" },
     { text: "2027", label: "Graduating" },
   ],
 
@@ -144,7 +144,8 @@ export const profile = {
   ],
 
   certifications: [
-    "Machine Learning Using Python · ServiceNow University Program",
+    "Machine Learning Using Python · APSSDC",
+    "ServiceNow University",
     "Crash Course on Python · Google",
     "Prompt Engineering · APSSDC",
     "Blockchain · APSSDC",
