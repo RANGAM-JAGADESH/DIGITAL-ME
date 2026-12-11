@@ -58,11 +58,11 @@ A: I usually start by understanding why the technology exists and what problem i
 
 ### Q15. Explain your TripMate AI project.
 
-A: TripMate AI is a multi-agent AI travel planning application. The idea is to help users plan trips by organizing different travel-related tasks through AI agents. I used LangGraph to structure the workflow, with different stages handling flight information, hotels, travel destinations, and the final itinerary. The backend is built using FastAPI, and I integrated services such as Groq, Tavily, and AviationStack. PostgreSQL is used for persistent information, including user and travel-thread data. This project helped me understand workflow orchestration and how multiple AI components can work together to solve a larger problem.
+A: TripMate AI is a multi-agent travel-planning application built with FastAPI, LangGraph, LangChain, and Groq. Its LangGraph workflow runs four nodes in a fixed sequence: flight_agent, hotel_agent, itinerary_agent, and final_agent. The flight agent retrieves flight information through AviationStack, the hotel agent researches hotels using Tavily, the itinerary agent generates a practical itinerary, and the final agent combines the results into one response. The API accepts a travel request through POST /api/travel and returns the thread ID, answer, flight results, hotel results, itinerary, and LLM call count. The implemented graph does not have a separate destination agent or conditional routing.
 
-### Q16. What did you learn from developing TripMate AI?
+### Q16. How do agents share state and how is workflow state persisted in TripMate AI?
 
-A: The biggest thing I learned was that an AI application is not simply an LLM connected to a frontend. We need to manage workflows, state, external API failures, database persistence, and communication between different components. While developing TripMate AI, I explored how LangGraph manages different stages of execution and how information moves between them. I also learned why error handling and structured responses are important when integrating external services.
+A: The four LangGraph nodes share a common TravelState, defined as a Python TypedDict. It contains the original user_query, messages, flight_results, hotel_results, itinerary, and llm_calls. Each node reads the values it needs and returns updates to the state; those updates are available to the next node in the fixed sequence: flight_agent, hotel_agent, itinerary_agent, and final_agent. For persistence, the project uses LangGraph's PostgresSaver with a PostgreSQL connection through psycopg. The graph is compiled with this checkpointer, and each invocation supplies a thread_id in the configurable settings. This allows LangGraph to checkpoint and resume the workflow state for that thread.
 
 ### Q17. Tell me about your Webhook Payment Simulator.
 
@@ -98,9 +98,9 @@ A: RAG stands for Retrieval-Augmented Generation. It is a technique where an app
 
 A: In traditional RAG, the system generally follows a predefined process of retrieving relevant information and passing it to the LLM. Agentic RAG introduces an additional decision-making layer where an AI agent can decide whether retrieval is necessary, which source to search, whether the retrieved information is sufficient, and whether another retrieval attempt is required. I'm particularly interested in Agentic RAG because it introduces more flexible reasoning and workflow orchestration.
 
-### Q25. What is LangGraph, and why did you use it?
+### Q25. What is the exact LangGraph workflow in your TripMate AI project?
 
-A: LangGraph is a framework for building stateful and multi-step AI workflows. I explored it because I wanted to understand how multiple AI tasks can be organized into a structured execution process. In my TripMate AI project, I used it to organize different stages of the application. I find concepts such as nodes, edges, state management, conditional routing, and workflow execution particularly interesting.
+A: I implemented a fixed sequential LangGraph StateGraph with four nodes: flight_agent, hotel_agent, itinerary_agent, and final_agent. The edges are START to flight_agent, then hotel_agent, then itinerary_agent, then final_agent, and finally END. The flight_agent calls the AviationStack helper and stores flight_results. The hotel_agent searches for hotel information with Tavily and stores hotel_results. The itinerary_agent uses Groq to generate an itinerary from the request and available flight and hotel results. The final_agent uses Groq to consolidate the information into the final travel response. This inspected implementation uses fixed edges, not conditional routing or a separate destination node.
 
 ### Q26. What is an AI agent?
 
